@@ -1,0 +1,87 @@
+<mvc:View
+    controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:table="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+
+    <Page title="Smart Table Example">
+        <content>
+
+            <!-- Smart Filter Bar -->
+            <smartFilterBar:SmartFilterBar
+                id="smartFilterBar"
+          
+    useToolbar="true"
+
+    showRestoreButton="true"
+                entitySet="Products"
+                useDateRangeType="true"
+            
+              >
+
+               <smartFilterBar:controlConfiguration>
+<smartFilterBar:ControlConfiguration key="Id" label="Product ID" visibleInAdvancedArea="true" />
+<smartFilterBar:ControlConfiguration key="Price" label="Price" visibleInAdvancedArea="true" />
+<smartFilterBar:ControlConfiguration key="RatingCount" label="Rating" visibleInAdvancedArea="true" />
+</smartFilterBar:controlConfiguration>
+
+            </smartFilterBar:SmartFilterBar>
+
+            <!-- Smart Table -->
+            <smartTable:SmartTable
+                id="LineItemsSmartTable"
+                smartFilterId="smartFilterBar"
+                entitySet="Products"
+                tableType="Table"
+                header="Products"
+                showRowCount="true"
+                enableAutoBinding="true"
+                beforeRebindTable=".onBeforeRebindTable"
+                initiallyVisibleFields="Supplier.Name,Supplier.ContactPhone2,ImageUrl,RatingCount,Id"
+                showFullScreenButton="true">
+
+                <Table id="ProductsTable">
+                    <columns>
+                        <!-- Supplier Name -->
+                        <Column>
+                            <header><Text text="Supplier"/></header>
+                            <customData>
+                                <core:CustomData 
+                                    key="p13nData"
+                                    value='{"columnKey": "SupplierName", "leadingProperty": "Supplier.Name"}'/>
+                            </customData>
+                        </Column>
+
+                        <!-- Supplier Contact -->
+                        <Column>
+                            <header><Text text="Supplier Contact"/></header>
+                            <customData>
+                                <core:CustomData 
+                                    key="p13nData"
+                                    value='{"columnKey": "SupplierContactPhone2", "leadingProperty": "Supplier.ContactPhone2"}'/>
+                            </customData>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{Supplier/Name}"/>
+                                <Text text="{Supplier/ContactPhone2}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+            </smartTable:SmartTable>
+
+        </content>
+    </Page>
+</mvc:View>
+
+
+
+
